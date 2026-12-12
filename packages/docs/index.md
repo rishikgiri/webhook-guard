@@ -19,10 +19,10 @@ features:
     details: Built only on node:crypto. Nothing extra in your supply chain.
   - title: TypeScript First
     details: Fully typed API, shipped as ESM and CommonJS.
-  - title: Idempotency (planned)
-    details: Prevent duplicate event processing.
-  - title: Retry Management (planned)
-    details: Handle temporary failures with configurable retry policies.
+  - title: Replay Protection
+    details: Verify signed timestamps within a configurable tolerance window.
+  - title: Secret Rotation
+    details: Accept several secrets during a rotation, in constant time.
   - title: Open Source
     details: MIT licensed. Build and improve webhook infrastructure together.
 ---

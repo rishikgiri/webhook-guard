@@ -29,6 +29,34 @@ describe("constant-time comparison", () => {
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
+  it("compares against every rotated secret, even after a match", () => {
+    const result = verifyHmacSha256({
+      rawBody,
+      signature,
+      secret: [secret, "second", "third"]
+    });
+    expect(result).toEqual({ valid: true, secretIndex: 0 });
+    expect(spy).toHaveBeenCalledTimes(3);
+  });
+
+  it("uses timingSafeEqual for timestamped verification", async () => {
+    const { verifyTimestampedHmac } = await import("../../src/crypto/timestamped.js");
+    const ts = "1800000000";
+    const sig = crypto
+      .createHmac("sha256", secret)
+      .update(`${ts}.${rawBody}`)
+      .digest("hex");
+    const result = verifyTimestampedHmac({
+      rawBody,
+      signature: sig,
+      secret,
+      timestamp: ts,
+      now: () => 1_800_000_000_000
+    });
+    expect(result.valid).toBe(true);
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
   it("does not reach the comparison for malformed input", () => {
     verifyHmacSha256({ rawBody, signature: "abc", secret });
     expect(spy).not.toHaveBeenCalled();

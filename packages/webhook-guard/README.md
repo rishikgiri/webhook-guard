@@ -2,14 +2,16 @@
 
 Secure webhook signature verification for Node.js.
 
-> **Status:** early development (`0.1.0`). This release provides a generic
-> HMAC-SHA256 (hex) verifier. It is **not** a drop-in verifier for any
-> specific provider. Timestamp-aware (replay-resistant) verification and
-> provider adapters are on the roadmap.
+> **Status:** early development (`0.1.0`). webhook-guard verifies two
+> generic HMAC-SHA256 schemes: `HMAC(body)` and `HMAC(timestamp + "." + body)`.
+> It is **not** a drop-in verifier for any specific provider; check that your
+> sender's scheme matches. Provider adapters are on the roadmap.
 
 - Built only on `node:crypto`: zero runtime dependencies
 - Constant-time comparison with `crypto.timingSafeEqual`
 - Verifies the exact raw request bytes (`string`, `Buffer` or `Uint8Array`)
+- Replay protection with signed timestamps and a tolerance window
+- Secret rotation, hex or base64 signatures, optional `sha256=`-style prefix
 - Typed results and errors; error messages never contain secrets
 - ESM and CommonJS builds with TypeScript declarations
 
@@ -37,14 +39,46 @@ const result = verifyHmacSha256({
 });
 
 if (!result.valid) {
-  // result.reason is one of:
-  // "MISSING_SECRET" | "MISSING_SIGNATURE" | "MALFORMED_SIGNATURE"
-  // | "INVALID_BODY" | "SIGNATURE_MISMATCH"
+  console.warn("Rejected webhook:", result.reason); // safe to log
   return respond(401);
 }
 ```
 
-`verifyHmacSha256` never throws for bad input.
+Verifiers never throw for bad request input. They throw `TypeError` or
+`RangeError` only for invalid configuration, such as an unknown `encoding`.
+
+### Replay protection (signed timestamps)
+
+If the sender signs `` `${timestamp}.${body}` ``, use `verifyTimestampedHmac`.
+Requests outside the tolerance window are rejected:
+
+```ts
+import { verifyTimestampedHmac } from "webhook-guard";
+
+const result = verifyTimestampedHmac({
+  rawBody,
+  signature,
+  timestamp, // Unix seconds, as received
+  secret: process.env.WEBHOOK_SECRET!,
+  toleranceSeconds: 300 // default
+});
+```
+
+### Secret rotation and signature formats
+
+```ts
+verifyHmacSha256({
+  rawBody,
+  signature, // e.g. "sha256=3q2+7w...="
+  secret: [process.env.NEW_SECRET!, process.env.OLD_SECRET!],
+  encoding: "base64", // default "hex"
+  prefix: "sha256=" // required when set
+});
+// -> { valid: true, secretIndex: 1 } when the old secret matched
+```
+
+All secrets are checked on every request, so timing doesn't reveal which
+one matched.
 
 ### Throw on failure
 
@@ -101,11 +135,11 @@ The header name (`x-signature` above) depends on who sends the webhook.
 
 - **Verify raw bytes.** Parsing JSON and re-serializing it changes the bytes,
   so the signature will not match. Read the raw body first.
-- **No replay protection yet.** A captured, validly signed request can be
-  replayed. Track event IDs, or wait for timestamp-aware verification.
-- **Signature format.** Only a bare 64-character hex digest of the body is
-  accepted. Prefixed (`sha256=...`), base64 or timestamp-signed schemes are
-  rejected as `MALFORMED_SIGNATURE` or `SIGNATURE_MISMATCH`.
+- **Replays.** `verifyHmacSha256` has no replay protection. Use
+  `verifyTimestampedHmac` when the sender signs a timestamp. Even then, a
+  request can be replayed inside the window: record event IDs if that matters.
+- **Exact format.** Prefix, encoding and signed payload must match the
+  sender's scheme exactly, or verification fails.
 - **Don't echo `reason` to callers.** Log it server-side; respond with a
   plain `401`.
 
@@ -119,16 +153,17 @@ The header name (`x-signature` above) depends on who sends the webhook.
 | `WebhookVerificationError`   | Verification failure with a `reason`                    |
 | `isWebhookVerificationError` | Type guard that works across ESM/CJS copies             |
 
-Types: `VerifyHmacOptions`, `VerifyResult`, `VerifyFailureReason`,
-`WebhookErrorCode`.
+Types: `VerifyHmacOptions`, `VerifyTimestampedHmacOptions`,
+`SignatureOptions`, `SignatureEncoding`, `SecretInput`, `VerifyResult`,
+`VerifyFailureReason`, `WebhookErrorCode`.
 
 ## Repository layout
 
-| Path                     | Description                     |
-| ------------------------ | ------------------------------- |
-| `packages/webhook-guard` | The npm package                 |
-| `packages/docs`          | VitePress documentation website |
-| `.github/workflows`      | CI (Node 22 and 24)             |
+| Path                     | Description                      |
+| ------------------------ | -------------------------------- |
+| `packages/webhook-guard` | The npm package                  |
+| `packages/docs`          | VitePress documentation website  |
+| `.github/workflows`      | CI (Node 22, 24) and npm release |
 
 ## Development
 

@@ -18,12 +18,14 @@ Webhook Guard aims to make these workflows easier and safer.
 
 Webhook Guard is under active development. Version `0.1.0` ships:
 
-| Feature                                 | Status    |
-| --------------------------------------- | --------- |
-| Generic HMAC-SHA256 (hex) verification  | Available |
-| Timestamp-aware verification (replay)   | Planned   |
-| Provider adapters (Stripe, GitHub, ...) | Planned   |
-| Idempotency                             | Planned   |
-| Retry policies                          | Planned   |
+| Feature                                      | Status    |
+| -------------------------------------------- | --------- |
+| HMAC-SHA256 body verification                | Available |
+| Timestamp-aware verification (replay window) | Available |
+| Secret rotation                              | Available |
+| Hex / base64 signatures, required prefix     | Available |
+| Provider adapters                            | Planned   |
+| Idempotency                                  | Planned   |
+| Retry policies                               | Planned   |
 
 Check the GitHub repository for the latest progress.

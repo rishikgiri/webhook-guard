@@ -29,7 +29,11 @@ export default defineConfig({
         },
         {
           text: "Security",
-          items: [{ text: "Signature Verification", link: "/guide/signatures" }]
+          items: [
+            { text: "Signature Verification", link: "/guide/signatures" },
+            { text: "Replay Protection", link: "/guide/replay-protection" },
+            { text: "Rotation & Formats", link: "/guide/rotation-and-formats" }
+          ]
         }
       ],
       "/api/": [

@@ -9,11 +9,14 @@ const cjs = require("webhook-guard");
 const esm = await import("webhook-guard");
 
 const expectedExports = [
+  "DEFAULT_TOLERANCE_SECONDS",
   "WebhookError",
   "WebhookVerificationError",
   "assertHmacSha256",
+  "assertTimestampedHmac",
   "isWebhookVerificationError",
-  "verifyHmacSha256"
+  "verifyHmacSha256",
+  "verifyTimestampedHmac"
 ];
 
 const secret = "smoke-secret";
@@ -29,8 +32,16 @@ for (const [label, mod] of [
     .sort();
   assert.deepEqual(names, expectedExports, `${label} exports`);
   assert.deepEqual(mod.verifyHmacSha256({ rawBody: body, signature, secret }), {
-    valid: true
+    valid: true,
+    secretIndex: 0
   });
+  const ts = String(Math.floor(Date.now() / 1000));
+  const tsSig = createHmac("sha256", secret).update(`${ts}.${body}`).digest("hex");
+  assert.equal(
+    mod.verifyTimestampedHmac({ rawBody: body, signature: tsSig, secret, timestamp: ts })
+      .valid,
+    true
+  );
   assert.throws(
     () => mod.assertHmacSha256({ rawBody: "tampered", signature, secret }),
     (error) => error instanceof mod.WebhookVerificationError

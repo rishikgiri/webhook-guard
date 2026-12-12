@@ -5,7 +5,7 @@ with the received hex signature using `crypto.timingSafeEqual`.
 
 ## What it checks
 
-- The signature is exactly 64 hexadecimal characters (case-insensitive).
+- The signature is a well-formed SHA-256 digest (64 hex characters by default).
 - The HMAC of the raw body under your secret matches, compared in constant time.
 - An empty secret or signature is always rejected.
 - The body must be a `string` (encoded as UTF-8), `Buffer` or `Uint8Array`.
@@ -15,17 +15,23 @@ It never throws for bad input; it returns `{ valid: false, reason }`. Use
 
 Log `reason` server-side, but respond to the sender with a plain `401`.
 
-## What it does not do yet
+## Options
 
-::: danger Not a universal webhook verifier
-Providers sign differently. Many prefix the signature (`sha256=...`), use
-base64, or sign `timestamp + "." + body`. This function accepts only a bare
-hex digest of the body. Provider adapters are planned for a later release.
+- Base64 signatures, a required prefix such as `sha256=`, and multiple
+  secrets are supported: see [Rotation & Formats](/guide/rotation-and-formats).
+- If the sender signs a timestamp, use `verifyTimestampedHmac` instead: see
+  [Replay Protection](/guide/replay-protection).
+
+## Limits
+
+::: danger Not a provider-specific verifier
+Senders sign in different ways. webhook-guard verifies two generic schemes:
+`HMAC(body)` and `HMAC(timestamp + "." + body)`. Confirm your sender's
+scheme matches before relying on it. Provider adapters are planned.
 :::
 
-- **Replay protection:** without a signed timestamp, a captured valid request
-  can be replayed. Timestamp-aware verification is the next milestone.
-- **Duplicate delivery:** providers retry. Track event IDs until idempotency
+- **Replays:** `verifyHmacSha256` has no replay protection.
+- **Duplicate delivery:** senders retry. Track event IDs until idempotency
   support lands.
 
 ## Best practices

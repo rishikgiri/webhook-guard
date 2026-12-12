@@ -9,7 +9,10 @@ const signature = signHex(secret, rawBody);
 
 describe("verifyHmacSha256: valid signatures", () => {
   it("accepts a valid signature over a string body", () => {
-    expect(verifyHmacSha256({ rawBody, signature, secret })).toEqual({ valid: true });
+    expect(verifyHmacSha256({ rawBody, signature, secret })).toEqual({
+      valid: true,
+      secretIndex: 0
+    });
   });
 
   it("accepts a valid signature over a Buffer body", () => {
@@ -143,8 +146,8 @@ describe("verifyHmacSha256: rejections", () => {
 });
 
 describe("assertHmacSha256", () => {
-  it("returns without throwing for a valid signature", () => {
-    expect(() => assertHmacSha256({ rawBody, signature, secret })).not.toThrow();
+  it("returns the matching secret index for a valid signature", () => {
+    expect(assertHmacSha256({ rawBody, signature, secret })).toEqual({ secretIndex: 0 });
   });
 
   it.each([

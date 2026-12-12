@@ -22,12 +22,16 @@ export class WebhookError extends Error {
 const VERIFICATION_MESSAGES: Record<VerifyFailureReason, string> = {
   MISSING_SECRET: "Webhook secret is missing or empty",
   MISSING_SIGNATURE: "Webhook signature is missing or empty",
-  MALFORMED_SIGNATURE: "Webhook signature is not a 64-character hex string",
+  MALFORMED_SIGNATURE: "Webhook signature has an invalid format",
   INVALID_BODY: "Webhook body must be a string, Buffer or Uint8Array",
-  SIGNATURE_MISMATCH: "Webhook signature does not match the request body"
+  SIGNATURE_MISMATCH: "Webhook signature does not match the request body",
+  MISSING_TIMESTAMP: "Webhook timestamp is missing or empty",
+  MALFORMED_TIMESTAMP: "Webhook timestamp is not a Unix time in seconds",
+  TIMESTAMP_TOO_OLD: "Webhook timestamp is older than the allowed tolerance",
+  TIMESTAMP_IN_FUTURE: "Webhook timestamp is too far in the future"
 };
 
-/** Thrown by `assertHmacSha256` when a signature cannot be verified. */
+/** Thrown by the `assert*` verifiers when a signature cannot be verified. */
 export class WebhookVerificationError extends WebhookError {
   readonly reason: VerifyFailureReason;
 
