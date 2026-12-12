@@ -9,7 +9,7 @@
     "url": "git+https://github.com/rishikgiri/webhook-guard.git",
     "directory": "packages/webhook-guard"
   },
-  "homepage": "https://github.com/rishikgiri/webhook-guard#readme",
+  "homepage": "https://webhook-guard.rishikeshkumar7301.workers.dev",
   "bugs": {
     "url": "https://github.com/rishikgiri/webhook-guard/issues"
   },

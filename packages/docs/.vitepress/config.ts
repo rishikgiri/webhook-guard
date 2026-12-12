@@ -6,6 +6,7 @@ export default defineConfig({
   title: "Webhook Guard",
   description: "Secure and reliable webhook infrastructure for Node.js",
   cleanUrls: true,
+  sitemap: { hostname: "https://webhook-guard.rishikeshkumar7301.workers.dev" },
   lastUpdated: true,
 
   themeConfig: {

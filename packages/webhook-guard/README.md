@@ -1,6 +1,12 @@
 # webhook-guard
 
+[![CI](https://github.com/rishikgiri/webhook-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/rishikgiri/webhook-guard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rishikgiri/webhook-guard/blob/main/LICENSE)
+[![Docs](https://img.shields.io/badge/docs-online-brightgreen.svg)](https://webhook-guard.rishikeshkumar7301.workers.dev)
+
 Secure webhook signature verification for Node.js.
+
+**Documentation:** https://webhook-guard.rishikeshkumar7301.workers.dev
 
 > **Status:** early development (`0.1.0`). webhook-guard verifies two
 > generic HMAC-SHA256 schemes: `HMAC(body)` and `HMAC(timestamp + "." + body)`.
@@ -177,8 +183,8 @@ pnpm check:package   # after build: exports, declarations, package contents
 pnpm docs:dev
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/rishikgiri/webhook-guard/blob/main/CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/rishikgiri/webhook-guard/blob/main/LICENSE)
