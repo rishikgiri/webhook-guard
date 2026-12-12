@@ -50,9 +50,8 @@ jobs:
       - name: Test
         run: pnpm test:coverage
 
-      - name: Check package contents
-        working-directory: packages/webhook-guard
-        run: npm pack --dry-run
+      - name: Check package (exports, declarations, contents)
+        run: pnpm check:package
 
       - name: Build documentation
         run: pnpm docs:build

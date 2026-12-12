@@ -10,6 +10,7 @@ const result = verifyHmacSha256({
 });
 
 if (!result.valid) {
+  console.warn("Rejected webhook:", result.reason); // safe to log
   // Respond with 401 and stop processing.
 }
 ```

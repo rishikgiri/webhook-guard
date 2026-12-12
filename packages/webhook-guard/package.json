@@ -50,12 +50,14 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
-    "prepublishOnly": "pnpm build && pnpm test && pnpm typecheck"
+    "prepublishOnly": "pnpm build && pnpm test && pnpm typecheck && pnpm check:package",
+    "check:package": "tsc -p tests/package/tsconfig.json && node scripts/smoke-dist.mjs && attw --pack . --profile node16 && npm pack --dry-run"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@types/express": "^5.0.6",
     "express": "^5.3.0"
   }

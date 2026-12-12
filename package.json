@@ -15,7 +15,8 @@
     "format:check": "prettier --check .",
     "docs:dev": "pnpm --filter webhook-guard-docs dev",
     "docs:build": "pnpm --filter webhook-guard-docs build",
-    "docs:preview": "pnpm --filter webhook-guard-docs preview"
+    "docs:preview": "pnpm --filter webhook-guard-docs preview",
+    "check:package": "pnpm --filter webhook-guard check:package"
   },
   "engines": {
     "node": ">=22"

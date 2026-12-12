@@ -8,8 +8,12 @@ with the received hex signature using `crypto.timingSafeEqual`.
 - The signature is exactly 64 hexadecimal characters (case-insensitive).
 - The HMAC of the raw body under your secret matches, compared in constant time.
 - An empty secret or signature is always rejected.
+- The body must be a `string` (encoded as UTF-8), `Buffer` or `Uint8Array`.
 
-It never throws for bad input; it returns `{ valid: false }`.
+It never throws for bad input; it returns `{ valid: false, reason }`. Use
+`assertHmacSha256` if you prefer a thrown `WebhookVerificationError`.
+
+Log `reason` server-side, but respond to the sender with a plain `401`.
 
 ## What it does not do yet
 

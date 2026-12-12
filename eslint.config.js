@@ -11,5 +11,17 @@ export default tseslint.config(
     ]
   },
   js.configs.recommended,
-  ...tseslint.configs.recommended
+  ...tseslint.configs.recommended,
+  {
+    // Plain Node.js scripts.
+    files: ["**/scripts/**/*.mjs"],
+    languageOptions: {
+      globals: { console: "readonly", process: "readonly" }
+    }
+  },
+  {
+    // CommonJS consumer fixture: `import = require` is what it exists to test.
+    files: ["**/tests/package/*.cts"],
+    rules: { "@typescript-eslint/no-require-imports": "off" }
+  }
 );
