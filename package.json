@@ -1,0 +1,35 @@
+{
+  "name": "webhook-guard-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure and reliable webhook infrastructure for Node.js",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter webhook-guard build",
+    "test": "pnpm --filter webhook-guard test",
+    "test:coverage": "pnpm --filter webhook-guard test:coverage",
+    "typecheck": "pnpm --filter webhook-guard typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "docs:dev": "pnpm --filter webhook-guard-docs dev",
+    "docs:build": "pnpm --filter webhook-guard-docs build",
+    "docs:preview": "pnpm --filter webhook-guard-docs preview"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
