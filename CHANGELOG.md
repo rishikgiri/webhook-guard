@@ -2,7 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
-First release.
+First release, published to npm as `@rkgiri/webhook-guard`.
 
 - `verifyHmacSha256` / `assertHmacSha256`: HMAC-SHA256 over the raw body,
   constant-time comparison, typed failure reasons.

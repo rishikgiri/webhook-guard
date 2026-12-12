@@ -1,5 +1,5 @@
 {
-  "name": "webhook-guard",
+  "name": "@rkgiri/webhook-guard",
   "version": "0.1.0",
   "description": "Secure webhook verification and reliable event processing for Node.js",
   "license": "MIT",

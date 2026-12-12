@@ -12,7 +12,7 @@ signature      = HMAC-SHA256(secret, signed payload)
 ```
 
 ```ts
-import { verifyTimestampedHmac } from "webhook-guard";
+import { verifyTimestampedHmac } from "@rkgiri/webhook-guard";
 
 const result = verifyTimestampedHmac({
   rawBody: req.body, // raw Buffer

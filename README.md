@@ -26,9 +26,9 @@ Secure webhook signature verification for Node.js.
 Requires Node.js 22 or newer.
 
 ```sh
-npm install webhook-guard
+npm install @rkgiri/webhook-guard
 # or
-pnpm add webhook-guard
+pnpm add @rkgiri/webhook-guard
 ```
 
 ## Usage
@@ -36,7 +36,7 @@ pnpm add webhook-guard
 ### Check and branch on the result
 
 ```ts
-import { verifyHmacSha256 } from "webhook-guard";
+import { verifyHmacSha256 } from "@rkgiri/webhook-guard";
 
 const result = verifyHmacSha256({
   rawBody, // exact bytes received: string, Buffer or Uint8Array
@@ -59,7 +59,7 @@ If the sender signs `` `${timestamp}.${body}` ``, use `verifyTimestampedHmac`.
 Requests outside the tolerance window are rejected:
 
 ```ts
-import { verifyTimestampedHmac } from "webhook-guard";
+import { verifyTimestampedHmac } from "@rkgiri/webhook-guard";
 
 const result = verifyTimestampedHmac({
   rawBody,
@@ -89,7 +89,7 @@ one matched.
 ### Throw on failure
 
 ```ts
-import { assertHmacSha256, isWebhookVerificationError } from "webhook-guard";
+import { assertHmacSha256, isWebhookVerificationError } from "@rkgiri/webhook-guard";
 
 try {
   assertHmacSha256({ rawBody, signature, secret });
@@ -113,7 +113,7 @@ were signed:
 
 ```ts
 import express from "express";
-import { verifyHmacSha256 } from "webhook-guard";
+import { verifyHmacSha256 } from "@rkgiri/webhook-guard";
 
 const app = express();
 

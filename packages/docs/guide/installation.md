@@ -5,15 +5,15 @@ Webhook Guard requires **Node.js 22 or newer**.
 ::: code-group
 
 ```sh [pnpm]
-pnpm add webhook-guard
+pnpm add @rkgiri/webhook-guard
 ```
 
 ```sh [npm]
-npm install webhook-guard
+npm install @rkgiri/webhook-guard
 ```
 
 ```sh [yarn]
-yarn add webhook-guard
+yarn add @rkgiri/webhook-guard
 ```
 
 :::
@@ -21,8 +21,8 @@ yarn add webhook-guard
 The package ships ESM and CommonJS builds with TypeScript types:
 
 ```ts
-import { verifyHmacSha256 } from "webhook-guard"; // ESM
-const { verifyHmacSha256 } = require("webhook-guard"); // CommonJS
+import { verifyHmacSha256 } from "@rkgiri/webhook-guard"; // ESM
+const { verifyHmacSha256 } = require("@rkgiri/webhook-guard"); // CommonJS
 ```
 
 It has no runtime dependencies.

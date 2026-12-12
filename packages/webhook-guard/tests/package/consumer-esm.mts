@@ -14,7 +14,7 @@ import {
   type VerifyHmacOptions,
   type VerifyResult,
   type WebhookErrorCode
-} from "webhook-guard";
+} from "@rkgiri/webhook-guard";
 
 const options: VerifyHmacOptions = {
   rawBody: new Uint8Array([120]),

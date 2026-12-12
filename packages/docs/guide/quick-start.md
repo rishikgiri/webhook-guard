@@ -1,7 +1,7 @@
 # Quick Start
 
 ```ts
-import { verifyHmacSha256 } from "webhook-guard";
+import { verifyHmacSha256 } from "@rkgiri/webhook-guard";
 
 const result = verifyHmacSha256({
   rawBody: requestBody, // exact bytes received: string, Buffer or Uint8Array

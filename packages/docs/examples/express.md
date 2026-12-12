@@ -5,7 +5,7 @@ exact bytes that were signed.
 
 ```ts
 import express from "express";
-import { verifyHmacSha256 } from "webhook-guard";
+import { verifyHmacSha256 } from "@rkgiri/webhook-guard";
 
 const app = express();
 const secret = process.env.WEBHOOK_SECRET!;

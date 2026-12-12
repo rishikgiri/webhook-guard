@@ -6,17 +6,17 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter webhook-guard build",
-    "test": "pnpm --filter webhook-guard test",
-    "test:coverage": "pnpm --filter webhook-guard test:coverage",
-    "typecheck": "pnpm --filter webhook-guard typecheck",
+    "build": "pnpm --filter @rkgiri/webhook-guard build",
+    "test": "pnpm --filter @rkgiri/webhook-guard test",
+    "test:coverage": "pnpm --filter @rkgiri/webhook-guard test:coverage",
+    "typecheck": "pnpm --filter @rkgiri/webhook-guard typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "docs:dev": "pnpm --filter webhook-guard-docs dev",
     "docs:build": "pnpm --filter webhook-guard-docs build",
     "docs:preview": "pnpm --filter webhook-guard-docs preview",
-    "check:package": "pnpm --filter webhook-guard check:package"
+    "check:package": "pnpm --filter @rkgiri/webhook-guard check:package"
   },
   "engines": {
     "node": ">=22"

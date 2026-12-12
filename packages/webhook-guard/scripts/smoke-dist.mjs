@@ -5,8 +5,8 @@ import { createHmac } from "node:crypto";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const cjs = require("webhook-guard");
-const esm = await import("webhook-guard");
+const cjs = require("@rkgiri/webhook-guard");
+const esm = await import("@rkgiri/webhook-guard");
 
 const expectedExports = [
   "DEFAULT_TOLERANCE_SECONDS",
