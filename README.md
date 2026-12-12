@@ -1,5 +1,6 @@
 # webhook-guard
 
+[![npm](https://img.shields.io/npm/v/@rkgiri/webhook-guard.svg)](https://www.npmjs.com/package/@rkgiri/webhook-guard)
 [![CI](https://github.com/rishikgiri/webhook-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/rishikgiri/webhook-guard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-online-brightgreen.svg)](https://webhook-guard.rishikeshkumar7301.workers.dev)
